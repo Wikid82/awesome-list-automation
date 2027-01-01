@@ -9,6 +9,11 @@
   {% endif %}
 {% endblock %}
 
+{% block extrahead %}
+  {{ super() }}
+  <meta name="google-site-verification" content="-Q9zhb-k-QAgnvZfzSvS5oHVkHibOiDS9A2T73A-SeY">
+{% endblock %}
+
 {% macro single_hosting_badge(kind) -%}
   {%- if kind == "self-hosted" -%}
     <span class="ala-badge ala-badge--self-hosted"><span class="ala-badge-dot" aria-hidden="true"></span>Self-hosted</span>
