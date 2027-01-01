@@ -1,0 +1,14 @@
+---
+description: Rules for creating or editing curated list entries under docs/
+globs: docs/**/*.md
+alwaysApply: false
+---
+
+Follow `AGENTS.md` at the repository root. When editing or adding an entry:
+
+- Use a lowercase hyphenated filename inside one of the existing `docs/<category>/` folders.
+- Required frontmatter: `title`, `description` (< 100 chars, ending with `.`), `url` (`https://`), `docs_url` (`https://`), `hosting`, `auth`, `license`, `tags`.
+- `hosting` must be one of `self-hosted`, `hybrid`, `hosted`, `library`, `protocol` — or a two-item list of distinct values only when one is `library`.
+- Required sections: `## Key features`, `## Authentication and integration`, `## Links`.
+- Keep tone neutral and factual; do not add raw HTML other than `<br>`.
+- Do not edit `README.md`, `docs/*/index.md`, `zensical.toml`, or `ROADMAP.md` — CI updates them automatically on merge to `main`.

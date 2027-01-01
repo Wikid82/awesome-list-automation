@@ -1,0 +1,493 @@
+/* Awesome List Automation — clean starter stylesheet */
+
+:root {
+  --ala-accent: #0f766e;
+  --ala-accent-strong: #115e59;
+  --ala-accent-soft: rgba(15, 118, 110, 0.1);
+  --ala-accent-border: rgba(15, 118, 110, 0.35);
+  --ala-self-soft: #0f766e;
+  --ala-self-border: #0f766e;
+  --ala-self-fg: #ffffff;
+  --ala-hybrid-soft: #e0f2fe;
+  --ala-hybrid-border: #7dd3fc;
+  --ala-hybrid-fg: #075985;
+  --ala-lib-soft: #fef3c7;
+  --ala-lib-border: #f59e0b;
+  --ala-lib-fg: #92400e;
+  --ala-proto-soft: #f5f3ff;
+  --ala-proto-border: #c4b5fd;
+  --ala-proto-fg: #5b21b6;
+  --ala-hosted-soft: #f8fafc;
+  --ala-hosted-border: #cbd5e1;
+  --ala-hosted-fg: #475569;
+  --ala-surface: #ffffff;
+  --ala-surface-alt: #f8fafc;
+  --ala-border: #e2e8f0;
+  --ala-text: #0f172a;
+  --ala-muted: #475569;
+  --ala-radius: 12px;
+  --ala-radius-sm: 8px;
+}
+
+[data-md-color-scheme="default"] {
+  --md-default-bg-color: #f8fafc;
+  --md-default-fg-color: #0f172a;
+  --md-primary-fg-color: #0f766e;
+  --md-typeset-a-color: #0f766e;
+  --md-accent-fg-color: #0369a1;
+  --md-footer-bg-color: #f1f5f9;
+}
+
+[data-md-color-scheme="slate"] {
+  --md-default-bg-color: #0f172a;
+  --md-default-bg-color--light: rgba(15, 23, 42, 0.86);
+  --md-default-fg-color: #e2e8f0;
+  --md-default-fg-color--light: #94a3b8;
+  --md-primary-fg-color: #2dd4bf;
+  --md-typeset-a-color: #2dd4bf;
+  --md-accent-fg-color: #7dd3fc;
+  --md-footer-bg-color: #0b1120;
+  --ala-accent: #2dd4bf;
+  --ala-accent-strong: #5eead4;
+  --ala-accent-soft: rgba(45, 212, 191, 0.14);
+  --ala-accent-border: rgba(45, 212, 191, 0.4);
+  --ala-self-soft: #2dd4bf;
+  --ala-self-border: #2dd4bf;
+  --ala-self-fg: #042f2e;
+  --ala-hybrid-soft: rgba(56, 189, 248, 0.16);
+  --ala-hybrid-border: rgba(56, 189, 248, 0.45);
+  --ala-hybrid-fg: #7dd3fc;
+  --ala-lib-soft: rgba(245, 176, 56, 0.18);
+  --ala-lib-border: rgba(245, 176, 56, 0.5);
+  --ala-lib-fg: #fbbf24;
+  --ala-proto-soft: rgba(167, 139, 250, 0.12);
+  --ala-proto-border: rgba(167, 139, 250, 0.35);
+  --ala-proto-fg: #c4b5fd;
+  --ala-hosted-soft: rgba(148, 163, 184, 0.05);
+  --ala-hosted-border: #334155;
+  --ala-hosted-fg: #94a3b8;
+  --ala-surface: #1e293b;
+  --ala-surface-alt: #243247;
+  --ala-border: #334155;
+  --ala-text: #f1f5f9;
+  --ala-muted: #94a3b8;
+}
+
+.md-grid {
+  max-width: 68rem;
+}
+
+/* Keep footer painted above sticky sidebar on short pages */
+.md-footer {
+  position: relative;
+  z-index: 2;
+  background-color: var(--md-default-bg-color);
+}
+
+.md-footer-meta {
+  background-color: var(--md-footer-bg-color);
+}
+
+@media screen and (min-width: 76.25em) {
+  .md-main__inner:has(.ala-home) .md-sidebar--secondary,
+  .md-main__inner:has(.ala-cat) .md-sidebar--secondary {
+    display: none;
+  }
+}
+
+.ala-lead {
+  color: var(--ala-muted);
+  font-size: 0.88rem;
+  margin: 0 0 1.1rem;
+}
+
+.ala-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0 0 1.5rem;
+}
+
+.ala-stat {
+  padding: 0.28rem 0.7rem;
+  border-radius: 999px;
+  background: var(--ala-surface);
+  border: 1px solid var(--ala-border);
+  font-size: 0.72rem;
+  color: var(--ala-muted);
+}
+
+.ala-stat strong {
+  color: var(--ala-text);
+}
+
+.ala-cat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 1rem 0 0.5rem;
+}
+
+.ala-cat-card {
+  position: relative;
+  padding: 0.9rem 1rem;
+  background: var(--ala-surface);
+  border: 1px solid var(--ala-border);
+  border-radius: var(--ala-radius);
+}
+
+.ala-cat-card:hover {
+  border-color: var(--ala-accent-border);
+}
+
+.ala-cat-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.2rem;
+}
+
+.ala-cat-title {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--ala-text) !important;
+  text-decoration: none !important;
+}
+
+.ala-cat-title::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.ala-cat-desc {
+  margin: 0;
+  font-size: 0.74rem;
+  color: var(--ala-muted);
+}
+
+.ala-count-pill {
+  font-size: 0.65rem;
+  font-weight: 600;
+  padding: 0.2rem 0.48rem;
+  border-radius: 999px;
+  background: var(--ala-surface-alt);
+  border: 1px solid var(--ala-border);
+  color: var(--ala-muted);
+}
+
+.ala-count-pill--empty {
+  border-style: dashed;
+}
+
+.ala-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0.9rem 0 0.75rem;
+}
+
+.ala-search-input,
+.ala-select {
+  height: 2.05rem;
+  padding: 0 0.75rem;
+  border-radius: var(--ala-radius-sm);
+  border: 1px solid var(--ala-border);
+  background: var(--ala-surface);
+  color: var(--ala-text);
+  font-size: 0.76rem;
+  font-family: inherit;
+}
+
+.ala-search-input {
+  flex: 1 1 13rem;
+}
+
+.ala-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.ala-chip {
+  height: 1.9rem;
+  padding: 0 0.65rem;
+  border-radius: 999px;
+  border: 1px solid var(--ala-border);
+  background: var(--ala-surface);
+  color: var(--ala-muted);
+  font-size: 0.7rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ala-chip.is-active {
+  background: var(--ala-accent-soft);
+  border-color: var(--ala-accent-border);
+  color: var(--ala-accent);
+}
+
+.ala-result-count {
+  margin-left: auto;
+  font-size: 0.7rem;
+  color: var(--ala-muted);
+}
+
+.ala-dir-list {
+  list-style: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: var(--ala-surface);
+  border: 1px solid var(--ala-border);
+  border-radius: var(--ala-radius);
+  overflow: hidden;
+}
+
+.ala-dir-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem 1.05rem;
+  margin: 0 !important;
+  border-bottom: 1px solid var(--ala-border);
+}
+
+.ala-dir-item:last-child {
+  border-bottom: none;
+}
+
+.ala-dir-item:hover {
+  background: var(--ala-surface-alt);
+}
+
+.ala-dir-item[hidden] {
+  display: none;
+}
+
+.ala-dir-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: 0.18rem;
+}
+
+.ala-dir-link {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--ala-text) !important;
+  text-decoration: none !important;
+}
+
+.ala-dir-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.ala-dir-cat {
+  font-size: 0.66rem;
+  color: var(--ala-muted);
+  padding: 0.1rem 0.42rem;
+  border-radius: 4px;
+  background: var(--ala-surface-alt);
+  border: 1px solid var(--ala-border);
+}
+
+.ala-dir-desc {
+  margin: 0;
+  font-size: 0.74rem;
+  color: var(--ala-muted);
+}
+
+.ala-dir-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.3rem;
+}
+
+.ala-badge-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.3rem;
+}
+
+.ala-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.64rem;
+  font-weight: 650;
+  line-height: 1;
+  padding: 0.28rem 0.56rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.ala-badge-dot {
+  width: 0.38rem;
+  height: 0.38rem;
+  border-radius: 999px;
+  background: currentColor;
+}
+
+.ala-badge--self-hosted {
+  background: var(--ala-self-soft);
+  color: var(--ala-self-fg);
+  border-color: var(--ala-self-border);
+  font-weight: 700;
+}
+
+.ala-badge--hybrid {
+  background: var(--ala-hybrid-soft);
+  color: var(--ala-hybrid-fg);
+  border-color: var(--ala-hybrid-border);
+}
+
+.ala-badge--library {
+  background: var(--ala-lib-soft);
+  color: var(--ala-lib-fg);
+  border-color: var(--ala-lib-border);
+}
+
+.ala-badge--protocol {
+  background: var(--ala-proto-soft);
+  color: var(--ala-proto-fg);
+  border-color: var(--ala-proto-border);
+  border-style: dashed;
+}
+
+.ala-badge--hosted {
+  background: var(--ala-hosted-soft);
+  color: var(--ala-hosted-fg);
+  border-color: var(--ala-hosted-border);
+  font-weight: 500;
+}
+
+.ala-license-text {
+  font-family: var(--md-code-font-family);
+  font-size: 0.64rem;
+  color: var(--ala-muted);
+}
+
+.ala-entry-card {
+  margin: 0.8rem 0 1.4rem;
+  padding: 1rem 1.15rem;
+  background: var(--ala-surface);
+  border: 1px solid var(--ala-border);
+  border-radius: var(--ala-radius);
+}
+
+.ala-entry-facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem 1rem;
+  margin-bottom: 0.9rem;
+}
+
+.ala-fact-label {
+  display: block;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ala-muted);
+  margin-bottom: 0.28rem;
+}
+
+.ala-fact-value {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--ala-text);
+}
+
+.ala-fact-value--mono {
+  font-family: var(--md-code-font-family);
+}
+
+.ala-entry-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem 1rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--ala-border);
+}
+
+.ala-entry-actions,
+.ala-entry-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.ala-btn {
+  padding: 0.38rem 0.8rem;
+  border-radius: var(--ala-radius-sm);
+  font-size: 0.73rem;
+  font-weight: 650;
+  text-decoration: none !important;
+  border: 1px solid var(--ala-border);
+  color: var(--ala-text) !important;
+  background: var(--ala-surface-alt);
+}
+
+.ala-btn--primary {
+  background: var(--ala-self-soft);
+  border-color: var(--ala-self-border);
+  color: var(--ala-self-fg) !important;
+}
+
+.ala-tag {
+  font-family: var(--md-code-font-family);
+  font-size: 0.62rem;
+  padding: 0.14rem 0.42rem;
+  border-radius: 5px;
+  background: var(--ala-surface-alt);
+  color: var(--ala-muted);
+  border: 1px solid var(--ala-border);
+}
+
+.ala-empty {
+  padding: 2rem 1.25rem;
+  text-align: center;
+  border: 1px dashed var(--ala-border);
+  border-radius: var(--ala-radius);
+  background: var(--ala-surface);
+  color: var(--ala-muted);
+}
+
+.ala-reset-btn {
+  padding: 0.35rem 0.8rem;
+  border-radius: var(--ala-radius-sm);
+  border: 1px solid var(--ala-border);
+  background: var(--ala-surface-alt);
+  color: var(--ala-text);
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+@media screen and (max-width: 48em) {
+  .ala-cat-grid,
+  .ala-entry-facts {
+    grid-template-columns: 1fr;
+  }
+
+  .ala-dir-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .ala-dir-meta {
+    align-items: flex-start;
+  }
+}

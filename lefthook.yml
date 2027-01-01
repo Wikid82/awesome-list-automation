@@ -1,0 +1,12 @@
+# https://lefthook.dev - install hooks with `lefthook install`
+# Note: generate_readme.py is intentionally NOT run on pre-commit so contributor PRs
+# touch only their single entry file and never conflict on generated indexes.
+pre-commit:
+  parallel: false
+  commands:
+    validate:
+      glob: "docs/**/*.md"
+      run: python scripts/validate.py
+    markdownlint:
+      glob: "*.md"
+      run: npx --yes markdownlint-cli2@0.18.1 {staged_files}

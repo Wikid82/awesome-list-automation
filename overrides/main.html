@@ -1,0 +1,296 @@
+{% extends "base.html" %}
+
+{% block htmltitle %}
+  {% set is_home = (page.url | default("")) in ["", "/", "index.html"] %}
+  {% if is_home %}
+    <title>{{ config.site_name | e }}</title>
+  {% else %}
+    {{ super() }}
+  {% endif %}
+{% endblock %}
+
+{% macro single_hosting_badge(kind) -%}
+  {%- if kind == "self-hosted" -%}
+    <span class="ala-badge ala-badge--self-hosted"><span class="ala-badge-dot" aria-hidden="true"></span>Self-hosted</span>
+  {%- elif kind == "hybrid" -%}
+    <span class="ala-badge ala-badge--hybrid" title="Hosted or self-hosted"><span class="ala-badge-dot" aria-hidden="true"></span>Hybrid</span>
+  {%- elif kind == "library" -%}
+    <span class="ala-badge ala-badge--library" title="Code library or CLI package"><span class="ala-badge-dot" aria-hidden="true"></span>Library</span>
+  {%- elif kind == "protocol" -%}
+    <span class="ala-badge ala-badge--protocol" title="Open protocol or specification"><span class="ala-badge-dot" aria-hidden="true"></span>Protocol</span>
+  {%- else -%}
+    <span class="ala-badge ala-badge--hosted"><span class="ala-badge-dot" aria-hidden="true"></span>Hosted</span>
+  {%- endif -%}
+{%- endmacro %}
+
+{% macro hosting_badges(val) -%}
+  {%- set items = [val] if val is string else (val | default(["hosted"])) -%}
+  <span class="ala-badge-group">
+    {%- set bns = namespace(has_prev=false) -%}
+    {%- for kind in items -%}
+      {%- if kind != "library" -%}
+        {%- if bns.has_prev %} {% endif -%}
+        {{ single_hosting_badge(kind) }}
+        {%- set bns.has_prev = true -%}
+      {%- endif -%}
+    {%- endfor -%}
+    {%- if "library" in items -%}
+      {%- if bns.has_prev %} {% endif -%}
+      {{ single_hosting_badge("library") }}
+    {%- endif -%}
+  </span>
+{%- endmacro %}
+
+{% macro hosting_keys(val) -%}
+  {%- set items = [val] if val is string else (val | default(["hosted"])) -%}
+  {{- items | join(" ") -}}
+{%- endmacro %}
+
+{% block content %}
+  {% set cur_url = page.url | default("") %}
+  {% set is_home = cur_url in ["", "/", "index.html"] %}
+
+  {% set ns = namespace(cat=none, total_items=0, total_cats=0, self_hosted=0, hybrid=0, libraries=0, protocols=0) %}
+  {% for section in nav.items %}
+    {% if section.children %}
+      {% set ns.total_cats = ns.total_cats + 1 %}
+      {% for child in section.children %}
+        {% if child.is_index and child.url == cur_url and not is_home %}
+          {% set ns.cat = section %}
+        {% elif not child.is_index %}
+          {% set ns.total_items = ns.total_items + 1 %}
+          {% set hraw = child.meta.hosting if child.meta and child.meta.hosting else "hosted" %}
+          {% set hlist = [hraw] if hraw is string else hraw %}
+          {% if "self-hosted" in hlist %}
+            {% set ns.self_hosted = ns.self_hosted + 1 %}
+          {% endif %}
+          {% if "hybrid" in hlist %}
+            {% set ns.hybrid = ns.hybrid + 1 %}
+          {% endif %}
+          {% if "library" in hlist %}
+            {% set ns.libraries = ns.libraries + 1 %}
+          {% endif %}
+          {% if "protocol" in hlist %}
+            {% set ns.protocols = ns.protocols + 1 %}
+          {% endif %}
+        {% endif %}
+      {% endfor %}
+    {% endif %}
+  {% endfor %}
+
+  {% if is_home %}
+    <div class="ala-home">
+      {% include "partials/actions.html" %}
+      <h1 id="home">{{ config.site_name | e }}</h1>
+      <p class="ala-lead">{{ config.site_description | e }}</p>
+
+      <div class="ala-stats" aria-label="Directory summary">
+        <span class="ala-stat"><strong>{{ ns.total_items }}</strong> entries</span>
+        <span class="ala-stat"><strong>{{ ns.total_cats }}</strong> categories</span>
+        <span class="ala-stat"><strong>{{ ns.self_hosted }}</strong> self-hosted</span>
+        <span class="ala-stat" title="Hosted or self-hosted"><strong>{{ ns.hybrid }}</strong> hybrid</span>
+        {% if ns.libraries > 0 %}
+          <span class="ala-stat"><strong>{{ ns.libraries }}</strong> libraries</span>
+        {% endif %}
+        {% if ns.protocols > 0 %}
+          <span class="ala-stat" title="Entries with type protocol across all categories"><strong>{{ ns.protocols }}</strong> protocol{{ "" if ns.protocols == 1 else "s" }}</span>
+        {% endif %}
+      </div>
+
+      <h2 id="categories">Categories</h2>
+      <div class="ala-cat-grid">
+        {% for section in nav.items %}
+          {% if section.children %}
+            {% set cns = namespace(idx_url="", desc="", count=0) %}
+            {% for child in section.children %}
+              {% if child.is_index %}
+                {% set cns.idx_url = child.url %}
+                {% set cns.desc = child.meta.description | default("") if child.meta else "" %}
+              {% else %}
+                {% set cns.count = cns.count + 1 %}
+              {% endif %}
+            {% endfor %}
+            <div class="ala-cat-card">
+              <div class="ala-cat-top">
+                <a class="ala-cat-title" href="{{ cns.idx_url | url }}">{{ section.title | e }}</a>
+                <span class="ala-count-pill{% if cns.count == 0 %} ala-count-pill--empty{% endif %}">{{ "Soon" if cns.count == 0 else cns.count }}</span>
+              </div>
+              {% if cns.desc %}
+                <p class="ala-cat-desc">{{ cns.desc | e }}</p>
+              {% endif %}
+            </div>
+          {% endif %}
+        {% endfor %}
+      </div>
+
+      <h2 id="directory">All Entries</h2>
+      <div data-ala-directory>
+        <div class="ala-toolbar">
+          <input class="ala-search-input" type="search" data-ala-search placeholder="Filter by name, tag, license or auth..." aria-label="Filter entries">
+          <select class="ala-select" data-ala-category aria-label="Filter by category">
+            <option value="all">All categories</option>
+            {% for section in nav.items %}
+              {% if section.children %}
+                {% set cns = namespace(idx_url="", count=0) %}
+                {% for child in section.children %}
+                  {% if child.is_index %}
+                    {% set cns.idx_url = child.url %}
+                  {% else %}
+                    {% set cns.count = cns.count + 1 %}
+                  {% endif %}
+                {% endfor %}
+                {% if cns.count > 0 %}
+                  <option value="{{ cns.idx_url | e }}">{{ section.title | e }} ({{ cns.count }})</option>
+                {% endif %}
+              {% endif %}
+            {% endfor %}
+          </select>
+          <div class="ala-chips" role="group" aria-label="Filter by type">
+            <button type="button" class="ala-chip is-active" data-ala-filter="all" aria-pressed="true">All</button>
+            <button type="button" class="ala-chip" data-ala-filter="self-hosted" aria-pressed="false">Self-hosted</button>
+            <button type="button" class="ala-chip" data-ala-filter="hybrid" aria-pressed="false" title="Hosted or self-hosted">Hybrid</button>
+            <button type="button" class="ala-chip" data-ala-filter="library" aria-pressed="false">Library</button>
+            <button type="button" class="ala-chip" data-ala-filter="protocol" aria-pressed="false">Protocol</button>
+            <button type="button" class="ala-chip" data-ala-filter="hosted" aria-pressed="false">Hosted</button>
+          </div>
+          <span class="ala-result-count" data-ala-count aria-live="polite">{{ ns.total_items }} entries</span>
+        </div>
+
+        <ul class="ala-dir-list" data-ala-list>
+          {% for section in nav.items %}
+            {% if section.children %}
+              {% set cns = namespace(idx_url="") %}
+              {% for child in section.children %}
+                {% if child.is_index %}
+                  {% set cns.idx_url = child.url %}
+                {% endif %}
+              {% endfor %}
+              {% for child in section.children %}
+                {% if not child.is_index %}
+                  {% set m = child.meta if child.meta else {} %}
+                  {% set hval = m.hosting if m.hosting else "hosted" %}
+                  {% set h_keys = hosting_keys(hval) | trim %}
+                  {% set h_filter = h_keys ~ (" self-hosted hosted" if "hybrid" in h_keys else "") %}
+                  {% set search_blob = (m.title | default(child.title) ~ " " ~ m.description | default("") ~ " " ~ section.title ~ " " ~ h_filter ~ " " ~ m.license | default("") ~ " " ~ m.auth | default("") ~ " " ~ (m.tags | default([]) | join(" "))) | lower %}
+                  <li class="ala-dir-item" data-title="{{ (m.title | default(child.title)) | e }}" data-category="{{ cns.idx_url | e }}" data-hosting="{{ h_filter | e }}" data-search="{{ search_blob | e }}">
+                    <div class="ala-dir-main">
+                      <div class="ala-dir-heading">
+                        <a class="ala-dir-link" href="{{ child.url | url }}">{{ (m.title | default(child.title)) | e }}</a>
+                        <span class="ala-dir-cat">{{ section.title | e }}</span>
+                      </div>
+                      {% if m.description %}
+                        <p class="ala-dir-desc">{{ m.description | e }}</p>
+                      {% endif %}
+                    </div>
+                    <div class="ala-dir-meta">
+                      {{ hosting_badges(hval) }}
+                      {% if m.license %}
+                        <span class="ala-license-text">{{ m.license | e }}</span>
+                      {% endif %}
+                    </div>
+                  </li>
+                {% endif %}
+              {% endfor %}
+            {% endif %}
+          {% endfor %}
+        </ul>
+
+        <div class="ala-empty" data-ala-empty hidden>
+          <strong>No matching entries</strong>
+          <p>Try a broader keyword or reset the active filters.</p>
+          <button type="button" class="ala-reset-btn" data-ala-reset>Reset filters</button>
+        </div>
+      </div>
+    </div>
+
+  {% elif ns.cat %}
+    {% include "partials/actions.html" %}
+    {% set cns = namespace(count=0) %}
+    {% for child in ns.cat.children %}
+      {% if not child.is_index %}
+        {% set cns.count = cns.count + 1 %}
+      {% endif %}
+    {% endfor %}
+    <div class="ala-cat">
+      <h1>{{ page.title | e }}</h1>
+      {% if page.meta and page.meta.description %}
+        <p class="ala-lead">{{ page.meta.description | e }}</p>
+      {% endif %}
+      {% if cns.count > 0 %}
+        <ul class="ala-dir-list">
+          {% for child in ns.cat.children %}
+            {% if not child.is_index %}
+              {% set m = child.meta if child.meta else {} %}
+              <li class="ala-dir-item">
+                <div class="ala-dir-main">
+                  <div class="ala-dir-heading">
+                    <a class="ala-dir-link" href="{{ child.url | url }}">{{ (m.title | default(child.title)) | e }}</a>
+                  </div>
+                  {% if m.description %}
+                    <p class="ala-dir-desc">{{ m.description | e }}</p>
+                  {% endif %}
+                </div>
+                <div class="ala-dir-meta">
+                  {{ hosting_badges(m.hosting) }}
+                  {% if m.license %}
+                    <span class="ala-license-text">{{ m.license | e }}</span>
+                  {% endif %}
+                </div>
+              </li>
+            {% endif %}
+          {% endfor %}
+        </ul>
+      {% else %}
+        <div class="ala-empty">
+          <strong>No entries yet</strong>
+          <p>Open a pull request to add the first entry to this category.</p>
+        </div>
+      {% endif %}
+    </div>
+
+  {% elif page.meta and page.meta.docs_url %}
+    {% include "partials/actions.html" %}
+    {% set card_html %}
+      <div class="ala-entry-card">
+        <div class="ala-entry-facts">
+          <div>
+            <span class="ala-fact-label">Type</span>
+            {{ hosting_badges(page.meta.hosting) }}
+          </div>
+          <div>
+            <span class="ala-fact-label">Authentication</span>
+            <span class="ala-fact-value">{{ page.meta.auth | e }}</span>
+          </div>
+          <div>
+            <span class="ala-fact-label">License</span>
+            <span class="ala-fact-value ala-fact-value--mono">{{ page.meta.license | e }}</span>
+          </div>
+        </div>
+        <div class="ala-entry-footer">
+          <div class="ala-entry-actions">
+            {% if page.meta.url %}
+              <a class="ala-btn ala-btn--primary" href="{{ page.meta.url | e }}" target="_blank" rel="noopener noreferrer">Official site &#8599;</a>
+            {% endif %}
+            <a class="ala-btn" href="{{ page.meta.docs_url | e }}" target="_blank" rel="noopener noreferrer">Docs &#8599;</a>
+          </div>
+          {% if page.meta.tags %}
+            <div class="ala-entry-tags" aria-label="Tags">
+              {% for tag in page.meta.tags %}
+                <span class="ala-tag">{{ tag | e }}</span>
+              {% endfor %}
+            </div>
+          {% endif %}
+        </div>
+      </div>
+    {% endset %}
+    {% if "</h1>" in page.content %}
+      {{ page.content | replace("</h1>", "</h1>" ~ card_html) | safe }}
+    {% else %}
+      {{ card_html | safe }}
+      {{ page.content | safe }}
+    {% endif %}
+
+  {% else %}
+    {{ super() }}
+  {% endif %}
+{% endblock %}

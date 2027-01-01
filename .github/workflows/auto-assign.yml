@@ -1,0 +1,28 @@
+name: Auto-assign
+
+on:
+  # pull_request_target lets fork PRs get assigned. This workflow never checks out
+  # or runs PR code.
+  #
+  # Note: GitHub restricts pull_request_target on public repos by default. To allow it,
+  # add an Actions Policy (Settings -> Actions -> Policies) targeting
+  # `.github/workflows/auto-assign.yml` (leading dot!) with Restrict events allowing
+  # pull_request_target. Or switch this trigger to `pull_request` for same-repo PRs only.
+  pull_request_target:
+    types: [opened, reopened, ready_for_review]
+
+permissions:
+  # Both are required: gh pr edit --add-assignee calls the issues/assignable API.
+  issues: write
+  pull-requests: write
+
+jobs:
+  assign:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Assign PR to maintainer
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_URL: ${{ github.event.pull_request.html_url }}
+          MAINTAINER: "Wikid82"
+        run: gh pr edit "$PR_URL" --add-assignee "$MAINTAINER"

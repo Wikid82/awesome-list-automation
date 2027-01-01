@@ -1,0 +1,10 @@
+max_retries = 3
+retry_wait_time = 5
+timeout = 30
+max_concurrency = 8
+# 429 = rate limited; 403 = bot protection on some vendor sites.
+accept = ["200..=299", "403", "429"]
+exclude = [
+  # Exclude your own GitHub Pages URL until the first deployment.
+  '^https://example\.github\.io/my-awesome-list',
+]
