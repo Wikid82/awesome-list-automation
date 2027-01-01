@@ -9,6 +9,13 @@ matching `ROADMAP.md` checkboxes to `[x]`, opens/updates a single rolling PR wit
 and deploys the live GitHub Pages site — canceling stale runs when multiple PRs merge
 back-to-back.
 
+## See it in action
+
+Built for and running live on **Awesome Notification Services**:
+
+- [Live site](https://wikid82.github.io/awesome-notification-services/)
+- [Source repository](https://github.com/Wikid82/awesome-notification-services)
+
 ## How it works
 
 ```mermaid
