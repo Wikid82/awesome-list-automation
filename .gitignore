@@ -4,3 +4,4 @@ __pycache__/
 node_modules/
 .lycheecache
 .cache/
+.agents/settings.local.json
